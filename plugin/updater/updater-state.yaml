@@ -83,7 +83,7 @@ extensions:
     github:
       repo: bazelbuild/vscode-bazel
       ref: master
-      commit: 95942343222a245cf895e270c1aeea48448e1ce7
+      commit: 376f5c43950a710468be369b0de5eff9c4e03be6
     languages:
       bazelrc:
         label: bazelrc
@@ -125,7 +125,7 @@ extensions:
       repo: carbon-language/carbon-lang
       path: utils
       ref: trunk
-      commit: 8fdc8ebc3774664ea0127a901ada663a4eb20275
+      commit: 4109a82b6ce15483f381fa5e3b463020da12ad5a
     languages:
       carbon:
         label: Carbon
@@ -137,7 +137,7 @@ extensions:
       repo: eclipse-che4z/che-che4z-lsp-for-cobol
       path: clients/cobol-lsp-vscode-extension
       ref: development
-      commit: 7ae2bceb8bcfd5f0692d2b8af8e846b93ae42a26
+      commit: f2ae27754b95710d25947e7eea89b8f5973b27af
     languages:
       cobol:
         label: COBOL
@@ -172,7 +172,7 @@ extensions:
     github:
       repo: github/vscode-codeql
       ref: main
-      commit: 05e0d2c4e2a01c77f7bd8ffdffeb8218901cd993
+      commit: 4a23d31cfcc30535368c3f5a403ba497cef81f89
     languages:
       ql:
         label: CodeQL
@@ -205,7 +205,7 @@ extensions:
     github:
       repo: crystal-lang-tools/vscode-crystal-lang
       ref: master
-      commit: 72e5b22724a9eaa4fc201a415c3eaeebefe5cd77
+      commit: b1e34371004cbb05aade2809fca93550d9adce44
     languages:
       crystal:
         label: Crystal
@@ -232,7 +232,7 @@ extensions:
     github:
       repo: mechatroner/vscode_rainbow_csv
       ref: master
-      commit: 82f1b82272e567d6e1736fce845f94eccef6d211
+      commit: a093bda974f35370d34da634ee3163d19bd5f139
     languages:
       csv:
         label: CSV
@@ -261,7 +261,7 @@ extensions:
     github:
       repo: Pure-D/code-d
       ref: master
-      commit: 3a0825ccea623103a7027f4c1c23e5a3c38434d9
+      commit: a7db7750247fcb7ffa3aead0fc8f6ad6936d55ad
     languages:
       d:
         label: D
@@ -295,7 +295,7 @@ extensions:
     github:
       repo: terrastruct/d2-vscode
       ref: master
-      commit: 23346fb575b1eb309b75a331315d4424e99a2fb1
+      commit: 2f5852441e86471767a87154ef37f7d1685f4a35
     languages:
       d2:
         label: d2
@@ -454,7 +454,7 @@ extensions:
     github:
       repo: gleam-lang/vscode-gleam
       ref: main
-      commit: 9e8c2b4a28adc44ac05d53ab93d4d0abc38752e9
+      commit: b062e87d6146d35f997519113bda9dcd9d843072
     languages:
       gleam:
         label: Gleam
@@ -509,7 +509,7 @@ extensions:
       repo: graphql/graphiql
       path: packages/vscode-graphql-syntax
       ref: main
-      commit: 9d977651ecd1ac7e33c1e94668afc89c8d114d3d
+      commit: 5181ddb2809331822e65e8220e2f5f7748b6dba0
     languages:
       graphql:
         label: GraphQL
@@ -598,7 +598,7 @@ extensions:
     github:
       repo: vscode-kubernetes-tools/vscode-kubernetes-tools
       ref: main
-      commit: c671dc5ff8f01f61fdcb4781f267bef9e86a4f45
+      commit: 93c208fc8b67235a14c6cb7b358a54b98618262a
     languages:
       helm:
         label: helm-template
@@ -625,11 +625,22 @@ extensions:
     github:
       repo: samuelcolvin/jinjahtml-vscode
       ref: main
-      commit: d8daf5fd43941deec8803be2335b35922e3e1eeb
+      commit: ac0eede7492eabb7c66d0e1be48491c761be704a
     languages:
       jinja:
         label: Jinja Raw
         scope-name: source.jinja
+        file-extensions:
+        - .raw.j2
+        - .raw.jinja
+        - .raw.jinja2
+      jinja-apacheconf:
+        label: Jinja Apache
+        scope-name: source.apacheconf.jinja
+        file-extensions:
+        - .htaccess.j2
+        - .htaccess.jinja
+        - .htaccess.jinja2
       jinja-cisco:
         label: Jinja Cisco Config
         scope-name: source.cisco.jinja
@@ -653,6 +664,9 @@ extensions:
         - .h.j2
         - .h.jinja
         - .h.jinja2
+        - .hpp.j2
+        - .hpp.jinja
+        - .hpp.jinja2
       jinja-css:
         label: Jinja CSS
         scope-name: text.css.jinja
@@ -664,15 +678,15 @@ extensions:
         label: Jinja Cython
         scope-name: source.cython.jinja
         file-extensions:
-        - pxd.j2
-        - pxd.jinja
-        - pxd.jinja2
-        - pxi.j2
-        - pxi.jinja
-        - pxi.jinja2
-        - pyx.j2
-        - pyx.jinja
-        - pyx.jinja2
+        - .pxd.j2
+        - .pxd.jinja
+        - .pxd.jinja2
+        - .pxi.j2
+        - .pxi.jinja
+        - .pxi.jinja2
+        - .pyx.j2
+        - .pyx.jinja
+        - .pyx.jinja2
       jinja-dockerfile:
         label: Jinja Dockerfile
         scope-name: source.dockerfile.jinja
@@ -713,8 +727,9 @@ extensions:
         label: Jinja JavaScript
         scope-name: source.js.jinja
         file-extensions:
-        - js.j2
-        - js.jinja2
+        - .js.j2
+        - .js.jinja
+        - .js.jinja2
       jinja-json:
         label: Jinja JSON
         scope-name: text.json.jinja
@@ -740,6 +755,13 @@ extensions:
         - .lua.j2
         - .lua.jinja
         - .lua.jinja2
+      jinja-matlab:
+        label: Jinja Matlab
+        scope-name: source.matlab.jinja
+        file-extensions:
+        - .m.j2
+        - .m.jinja
+        - .m.jinja2
       jinja-md:
         label: Jinja Markdown
         scope-name: text.html.markdown.jinja
@@ -775,20 +797,32 @@ extensions:
         label: Jinja Python
         scope-name: source.python.jinja
         file-extensions:
-        - py.j2
-        - py.jinja
-        - py.jinja2
-        - pyi.j2
-        - pyi.jinja
-        - pyi.jinja2
+        - .py.j2
+        - .py.jinja
+        - .py.jinja2
+        - .pyi.j2
+        - .pyi.jinja
+        - .pyi.jinja2
       jinja-rb:
         label: Jinja Ruby
         scope-name: text.ruby.jinja
         file-extensions:
-        - rb.j2
-        - rb.jinja2
-        - rbw.j2
-        - rbw.jinja2
+        - .rb.j2
+        - .rb.jinja
+        - .rb.jinja2
+        - .rbw.j2
+        - .rbw.jinja
+        - .rbw.jinja2
+      jinja-robot:
+        label: Jinja Robot Framework
+        scope-name: source.robot.jinja
+        file-extensions:
+        - .resource.j2
+        - .resource.jinja
+        - .resource.jinja2
+        - .robot.j2
+        - .robot.jinja
+        - .robot.jinja2
       jinja-rust:
         label: Jinja Rust
         scope-name: source.rust.jinja
@@ -901,8 +935,9 @@ extensions:
         label: Jinja TypeScript
         scope-name: source.ts.jinja
         file-extensions:
-        - ts.j2
-        - ts.jinja2
+        - .ts.j2
+        - .ts.jinja
+        - .ts.jinja2
       jinja-xml:
         label: Jinja XML
         scope-name: text.xml.jinja
@@ -948,7 +983,7 @@ extensions:
     github:
       repo: maj2c/jte-template-syntax-highlight
       ref: main
-      commit: 0b1242fdccb25bc9f72fccef48c51b01d9ac354d
+      commit: 1787c484a243c7bd11b4f2b535df28cd5d37e83b
     languages:
       jte:
         label: JTE Templates
@@ -987,7 +1022,7 @@ extensions:
     github:
       repo: emilast/vscode-logfile-highlighter
       ref: master
-      commit: f888f2ae6be71f27e2fd57b614182b11672c7059
+      commit: 898af84e219e51cbd3cabee4a0b21ae49ff7eee3
     languages:
       log:
         label: Log File
@@ -999,7 +1034,7 @@ extensions:
       repo: marconi/mako-tmbundle
       path: Syntaxes
       ref: master
-      commit: ad1e1f45d5335de80750981f8068521c957108ca
+      commit: 2bf3cdeaaa231c878d7bea1c12bd17b7617938b8
     languages:
       mako:
         label: Mako Template
@@ -1010,7 +1045,7 @@ extensions:
     github:
       repo: markdoc/language-server
       ref: main
-      commit: 0ab473e13cc26369687b97c1321f51c5573be476
+      commit: 3eddb779a555de70c00cc87d06db7d838ddc3967
     languages:
       markdoc:
         label: Markdoc
@@ -1050,7 +1085,7 @@ extensions:
       repo: mdx-js/mdx-analyzer
       path: packages/vscode-mdx
       ref: main
-      commit: a5b3b5682c48d7485c4fb0630651df94075c0d24
+      commit: 9ff58ad465060ff8e6d7cf4f70578d4d32ab8780
     languages:
       mdx:
         label: MDX
@@ -1118,7 +1153,7 @@ extensions:
     github:
       repo: nushell/vscode-nushell-lang
       ref: main
-      commit: ffd0e93105a9bad1303583a43f47eae7d0e34dab
+      commit: 5d42e9a7c53398ef767b7cb7190e7c9c92628c2d
     languages:
       nushell:
         label: nushell
@@ -1133,7 +1168,7 @@ extensions:
     github:
       repo: ocamllabs/vscode-ocaml-platform
       ref: master
-      commit: bc9d5f2e8b662c3e962f32f53a31b42a8b65ccaf
+      commit: 05484d84a224470cc885e8e45944418a3913c4b3
     languages:
       ocaml:
         label: OCaml
@@ -1188,7 +1223,7 @@ extensions:
       repo: DanielGavin/ols
       path: editors/vscode
       ref: master
-      commit: d441cb7ef3a64a0fe654d5419f0c5758c99cd34e
+      commit: d2d09b5ee6f0d1adcce8790a2614aeb2aa885fb6
     languages:
       odin:
         label: odin
@@ -1297,7 +1332,7 @@ extensions:
       repo: ring-lang/ring
       path: tools/editors/vscode/extension
       ref: master
-      commit: 296c8e2cb8043f73b05c29a7c0459da5851b6a9d
+      commit: 21a7aa48d9535ce69e1faee52c97f8359f3f6eeb
     languages:
       ring:
         label: Ring
@@ -1322,7 +1357,7 @@ extensions:
       repo: sveltejs/language-tools
       path: packages/svelte-vscode
       ref: master
-      commit: c2a9be791be9229401b3f488058f1d12e930f6f7
+      commit: 562635b348e107d82fa264e04b0d1a2b2b36ffb4
     languages:
       svelte:
         label: Svelte

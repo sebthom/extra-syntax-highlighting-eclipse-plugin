@@ -1,0 +1,56 @@
+{
+  "comments": {
+    // symbols used for start and end a block comment. Remove this entry if your language does not support block comments
+    "blockComment": ["{#", "#}"]
+  },
+  // symbols used as brackets
+  "brackets": [
+    ["{#", "#}"],
+    ["{%", "%}"],
+    ["{{", "}}"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  // symbols that are auto closed when typing
+  "autoClosingPairs": [
+    ["@/", "/"],
+    ["{#", "#}"],
+    ["{%", "%}"],
+    ["{{", "}}"],
+    ["{# ", " #}"],
+    ["{% ", " %}"],
+    ["{{ ", " }}"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  // symbols that that can be used to surround a selection
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "folding": {
+    "markers": {
+      "start": "^\\s*{%[-+]?\\s*(block|filter|for|if|macro|raw)\\b.*%}",
+      "end": "^\\s*{%[-+]?\\s*end(block(\\s+[a-zA-Z_][a-zA-Z0-9_]*)?|filter|for|if|macro|raw)\\s*[-+]?%}"
+    }
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "<(?!\\/)([_:\\w][_:\\w-.\\d]*)([^/>]*(?!\\/)>)[^<]*$",
+      "afterText": "^</([_:\\w][_:\\w-.\\d]*)\\s*>",
+      "action": {"indent": "indentOutdent"}
+    },
+    {
+      "beforeText": "\\{%[-+]?\\s*(block|if|for|with|macro|call|filter|raw|autoescape)\\b.*%\\}\\s*$",
+      "afterText": "^\\s*\\{%[-+]?\\s*end\\w+\\b.*%\\}",
+      "action": {"indent": "indentOutdent"}
+    }
+  ]
+}

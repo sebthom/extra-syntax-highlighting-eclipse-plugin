@@ -1,24 +1,31 @@
 {
-    "name": "HTML Template (jte)",
+    "name": "JTE Template",
     "scopeName": "text.html.jte",
     "fileTypes": [
-        "jte"
+        "jte",
+        "kte"
     ],
     "patterns": [
-        {
-            "include": "#jte-keyword"
-        },
         {
             "include": "#jte-comment"
         },
         {
-            "include": "#jte-statement"
+            "include": "#jte-content-block"
+        },
+        {
+            "include": "#jte-end-keyword"
+        },
+        {
+            "include": "#jte-control"
+        },
+        {
+            "include": "#jte-call"
         },
         {
             "include": "#jte-declaration"
         },
         {
-            "include": "#jte-comparison"
+            "include": "#jte-output"
         },
         {
             "include": "#html_tags"
@@ -28,6 +35,348 @@
         }
     ],
     "repository": {
+        "jte-comment": {
+            "name": "comment.block.jte",
+            "begin": "<%--|<;--",
+            "beginCaptures": {
+                "0": {
+                    "name": "punctuation.definition.comment.jte"
+                }
+            },
+            "end": "--%>|--;>",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.comment.jte"
+                }
+            },
+            "patterns": [
+                {
+                    "match": "--%>|-->",
+                    "name": "invalid.illegal.bad-comment-end.jte"
+                }
+            ]
+        },
+        "jte-content-block": {
+            "name": "meta.content-block.jte",
+            "begin": "(@)(``)",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.keyword.jte"
+                },
+                "2": {
+                    "name": "punctuation.definition.content-block.begin.jte"
+                }
+            },
+            "end": "``",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.content-block.end.jte"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "$self"
+                }
+            ]
+        },
+        "jte-end-keyword": {
+            "match": "(@)(else|endif|endfor)\\b",
+            "name": "meta.directive.end.jte",
+            "captures": {
+                "1": {
+                    "name": "punctuation.definition.keyword.jte"
+                },
+                "2": {
+                    "name": "keyword.control.flow.jte"
+                }
+            }
+        },
+        "jte-control": {
+            "name": "meta.directive.control.jte",
+            "begin": "(@)(if|elseif|for)\\b",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.keyword.jte"
+                },
+                "2": {
+                    "name": "keyword.control.flow.jte"
+                }
+            },
+            "end": "(?<=\\))|(?=\\n)",
+            "patterns": [
+                {
+                    "include": "#jte-parens"
+                },
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "jte-call": {
+            "name": "meta.template-call.jte",
+            "begin": "(@)(template|tag)((?:\\.[a-zA-Z0-9_]+)+)\\s*(\\()",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.keyword.jte"
+                },
+                "2": {
+                    "name": "keyword.control.directive.jte"
+                },
+                "3": {
+                    "name": "entity.name.function.jte"
+                },
+                "4": {
+                    "name": "punctuation.definition.parameters.begin.jte"
+                }
+            },
+            "end": "\\)",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.parameters.end.jte"
+                }
+            },
+            "contentName": "source.java",
+            "patterns": [
+                {
+                    "include": "#jte-content-block"
+                },
+                {
+                    "include": "#jte-parens"
+                },
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "jte-declaration": {
+            "name": "meta.directive.declaration.jte",
+            "begin": "(@)(import|param)\\b",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.keyword.jte"
+                },
+                "2": {
+                    "name": "keyword.control.directive.jte"
+                }
+            },
+            "end": "\\n",
+            "contentName": "source.java",
+            "patterns": [
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "jte-output": {
+            "name": "meta.template-expression.jte",
+            "begin": "(\\$unsafe\\{|[\\$!;]\\{)",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.template-expression.begin.jte"
+                }
+            },
+            "end": "\\}",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.template-expression.end.jte"
+                }
+            },
+            "contentName": "source.java",
+            "patterns": [
+                {
+                    "include": "#jte-braces"
+                },
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "jte-braces": {
+            "begin": "\\{",
+            "end": "\\}",
+            "name": "meta.brace.curly.java",
+            "patterns": [
+                {
+                    "include": "#jte-braces"
+                },
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "jte-parens": {
+            "begin": "\\(",
+            "end": "\\)",
+            "name": "meta.brace.round.java",
+            "contentName": "source.java",
+            "patterns": [
+                {
+                    "include": "#jte-parens"
+                },
+                {
+                    "include": "#java-baseline"
+                },
+                {
+                    "include": "source.java"
+                }
+            ]
+        },
+        "java-baseline": {
+            "patterns": [
+                {
+                    "include": "#java-string"
+                },
+                {
+                    "include": "#java-comment"
+                },
+                {
+                    "include": "#java-constant"
+                },
+                {
+                    "include": "#java-primitive-type"
+                },
+                {
+                    "include": "#java-keyword-control"
+                },
+                {
+                    "include": "#java-keyword-modifier"
+                },
+                {
+                    "include": "#java-keyword-other"
+                },
+                {
+                    "include": "#java-number"
+                },
+                {
+                    "include": "#java-method-call"
+                },
+                {
+                    "include": "#java-type-reference"
+                }
+            ]
+        },
+        "java-method-call": {
+            "match": "\\b(?!assert\\b|break\\b|case\\b|catch\\b|continue\\b|default\\b|do\\b|else\\b|finally\\b|for\\b|goto\\b|if\\b|instanceof\\b|new\\b|return\\b|super\\b|switch\\b|this\\b|throw\\b|throws\\b|try\\b|while\\b|yield\\b)[A-Za-z_$][A-Za-z0-9_$]*(?=\\s*\\()",
+            "name": "entity.name.function.java"
+        },
+        "java-string": {
+            "patterns": [
+                {
+                    "name": "string.quoted.double.java",
+                    "begin": "\"",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.begin.java"
+                        }
+                    },
+                    "end": "\"|(?=\\n)",
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.end.java"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "match": "\\\\.",
+                            "name": "constant.character.escape.java"
+                        }
+                    ]
+                },
+                {
+                    "name": "string.quoted.single.java",
+                    "begin": "'",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.begin.java"
+                        }
+                    },
+                    "end": "'|(?=\\n)",
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.end.java"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "match": "\\\\.",
+                            "name": "constant.character.escape.java"
+                        }
+                    ]
+                }
+            ]
+        },
+        "java-comment": {
+            "patterns": [
+                {
+                    "name": "comment.block.java",
+                    "begin": "/\\*",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.comment.java"
+                        }
+                    },
+                    "end": "\\*/",
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.comment.java"
+                        }
+                    }
+                },
+                {
+                    "name": "comment.line.double-slash.java",
+                    "begin": "//",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.comment.java"
+                        }
+                    },
+                    "end": "(?=\\n)"
+                }
+            ]
+        },
+        "java-constant": {
+            "match": "\\b(true|false|null)\\b",
+            "name": "constant.language.java"
+        },
+        "java-primitive-type": {
+            "match": "\\b(void|boolean|byte|short|int|long|char|float|double|var|val)\\b",
+            "name": "storage.type.java"
+        },
+        "java-keyword-control": {
+            "match": "\\b(assert|break|case|catch|continue|default|do|else|finally|for|goto|if|instanceof|new|return|super|switch|this|throw|throws|try|while|yield)\\b",
+            "name": "keyword.control.java"
+        },
+        "java-keyword-modifier": {
+            "match": "\\b(abstract|final|native|private|protected|public|static|strictfp|synchronized|transient|volatile)\\b",
+            "name": "storage.modifier.java"
+        },
+        "java-keyword-other": {
+            "match": "\\b(extends|implements|import|package)\\b",
+            "name": "keyword.other.java"
+        },
+        "java-number": {
+            "match": "\\b(0[xX][0-9a-fA-F_]+[lL]?|0[bB][01_]+[lL]?|[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9_]+)?[fFdDlL]?)\\b",
+            "name": "constant.numeric.java"
+        },
+        "java-type-reference": {
+            "match": "\\b[A-Z][a-zA-Z0-9_]*\\b",
+            "name": "entity.name.type.java"
+        },
         "html_tags": {
             "patterns": [
                 {
@@ -165,6 +514,9 @@
                             "end": "(?=</(?i:style))",
                             "patterns": [
                                 {
+                                    "include": "#jte-output"
+                                },
+                                {
                                     "include": "source.css"
                                 }
                             ]
@@ -222,6 +574,9 @@
                                     },
                                     "end": "\\*/|(?=</script)",
                                     "name": "comment.block.js"
+                                },
+                                {
+                                    "include": "#jte-output"
                                 },
                                 {
                                     "include": "source.js"
@@ -364,12 +719,12 @@
             ]
         },
         "escaped-single-quote": {
-            "name": "constant.character.escape.js",
-            "match": "\\\\'"
+            "name": "constant.character.escape.jte",
+            "match": "\\'"
         },
         "escaped-double-quote": {
-            "name": "constant.character.escape.js",
-            "match": "\\\\\""
+            "name": "constant.character.escape.jte",
+            "match": "\\\""
         },
         "string-double-quoted": {
             "begin": "\"",
@@ -393,7 +748,7 @@
                     "include": "#jte-comment"
                 },
                 {
-                    "include": "#jte-statement"
+                    "include": "#jte-output"
                 }
             ]
         },
@@ -419,30 +774,9 @@
                     "include": "#jte-comment"
                 },
                 {
-                    "include": "#jte-statement"
+                    "include": "#jte-output"
                 }
             ]
-        },
-        "tag_generic_attribute": {
-            "begin": "\\b([a-zA-Z0-9_-]+)\\b\\s*(=)",
-            "captures": {
-                "1": {
-                    "name": "entity.other.attribute-name.generic.html"
-                },
-                "2": {
-                    "name": "punctuation.separator.key-value.html"
-                }
-            },
-            "patterns": [
-                {
-                    "include": "#string"
-                },
-                {
-                    "include": "#jte-statement"
-                }
-            ],
-            "name": "entity.other.attribute-name.html",
-            "end": "(?<='|\"|)"
         },
         "tag_id_attribute": {
             "begin": "\\b(id)\\b\\s*(=)",
@@ -462,10 +796,184 @@
                 }
             ]
         },
+        "tag_class_attribute": {
+            "begin": "\\b(class)\\b\\s*(=)",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.other.attribute-name.class.html"
+                },
+                "2": {
+                    "name": "punctuation.separator.key-value.html"
+                }
+            },
+            "end": "(?<='|\")",
+            "name": "meta.attribute-with-value.class.html",
+            "patterns": [
+                {
+                    "include": "#class-value"
+                }
+            ]
+        },
+        "class-value": {
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.jte",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.begin.html"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.end.html"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "match": "[^\\s\"$]+",
+                            "name": "entity.other.attribute-name.class.html"
+                        },
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                },
+                {
+                    "begin": "'",
+                    "end": "'",
+                    "name": "string.quoted.single.jte",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.begin.html"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.definition.string.end.html"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "match": "[^\\s'$]+",
+                            "name": "entity.other.attribute-name.class.html"
+                        },
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tag_style_attribute": {
+            "begin": "\\b(style)\\b\\s*(=)",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.other.attribute-name.style.html"
+                },
+                "2": {
+                    "name": "punctuation.separator.key-value.html"
+                }
+            },
+            "end": "(?<='|\")",
+            "name": "meta.attribute-with-value.style.html",
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.jte",
+                    "contentName": "source.css",
+                    "patterns": [
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                },
+                {
+                    "begin": "'",
+                    "end": "'",
+                    "name": "string.quoted.single.jte",
+                    "contentName": "source.css",
+                    "patterns": [
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tag_event_attribute": {
+            "begin": "\\b(on[a-zA-Z]+)\\b\\s*(=)",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.other.attribute-name.event.html"
+                },
+                "2": {
+                    "name": "punctuation.separator.key-value.html"
+                }
+            },
+            "end": "(?<='|\")",
+            "name": "meta.attribute-with-value.event.html",
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.jte",
+                    "contentName": "source.js",
+                    "patterns": [
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                },
+                {
+                    "begin": "'",
+                    "end": "'",
+                    "name": "string.quoted.single.jte",
+                    "contentName": "source.js",
+                    "patterns": [
+                        {
+                            "include": "#jte-output"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tag_generic_attribute": {
+            "begin": "\\b([a-zA-Z0-9_-]+)\\b\\s*(=)",
+            "captures": {
+                "1": {
+                    "name": "entity.other.attribute-name.generic.html"
+                },
+                "2": {
+                    "name": "punctuation.separator.key-value.html"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#string"
+                },
+                {
+                    "include": "#jte-output"
+                }
+            ],
+            "name": "entity.other.attribute-name.html",
+            "end": "(?<='|\")"
+        },
         "tag-stuff": {
             "patterns": [
                 {
                     "include": "#tag_id_attribute"
+                },
+                {
+                    "include": "#tag_class_attribute"
+                },
+                {
+                    "include": "#tag_style_attribute"
+                },
+                {
+                    "include": "#tag_event_attribute"
                 },
                 {
                     "include": "#tag_generic_attribute"
@@ -475,55 +983,11 @@
                 },
                 {
                     "include": "#jte-comment"
-                }
-            ]
-        },
-        "jte-declaration": {
-            "name": "declaration.jte",
-            "begin": "@(import|param)",
-            "end": "\n",
-            "contentName": "source.java",
-            "patterns": [
+                },
                 {
-                    "include": "source.java"
+                    "include": "#jte-output"
                 }
             ]
-        },
-        "jte-comparison": {
-            "name": "comparison.jte",
-            "begin": "@(if|elseif|for)",
-            "end": "\n",
-            "contentName": "source.java",
-            "patterns": [
-                {
-                    "include": "source.java"
-                }
-            ]
-        },
-        "jte-statement": {
-            "name": "statement.jte",
-            "begin": "\\${",
-            "end": "}",
-            "contentName": "source.java",
-            "patterns": [
-                {
-                    "include": "source.java"
-                }
-            ]
-        },
-        "jte-comment": {
-            "name": "comment.jte",
-            "begin": "<%--",
-            "end": "--%>",
-            "captures": {
-                "0": {
-                    "name": "punctuation.definition.block.comment.jte"
-                }
-            }
-        },
-        "jte-keyword": {
-            "name": "keyword.jte",
-            "match": "@(import|param|if|else|elseif|endif|for|endfor|template)"
         }
     }
 }

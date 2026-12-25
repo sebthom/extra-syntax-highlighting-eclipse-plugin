@@ -85,7 +85,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.antlr" name="ANTLR" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-extensions="g,g4" />
+                  file-extensions="g4" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="source.antlr" path="syntaxes/antlr4/antlr.tmLanguage.json" />
@@ -97,7 +97,7 @@
   </extension>
 
   <extension point="org.eclipse.ui.genericeditor.icons">
-    <icon contentType="extra-syntax-highlighting.antlr" icon="syntaxes/antlr4/icon.png"/>
+    <icon contentType="extra-syntax-highlighting.antlr" icon="syntaxes/antlr4/antlr.icon.png"/>
   </extension>
 
   <extension point="org.eclipse.tm4e.ui.snippets">
@@ -119,6 +119,26 @@
 
   <extension point="org.eclipse.ui.genericeditor.icons">
     <icon contentType="extra-syntax-highlighting.antlr-injection" icon="syntaxes/antlr4/icon.png"/>
+  </extension>
+
+  <!-- ======================================== -->
+  <!-- antlr4/antlr-legacy: ANTLR legacy -->
+  <!-- ======================================== -->
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="extra-syntax-highlighting.antlr-legacy" name="ANTLR legacy" base-type="extra-syntax-highlighting.basetype" priority="normal"
+                  file-extensions="g" />
+  </extension>
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.antlr.legacy" path="syntaxes/antlr4/antlr-legacy.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.antlr.legacy" contentTypeId="extra-syntax-highlighting.antlr-legacy" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+    <languageConfiguration contentTypeId="extra-syntax-highlighting.antlr-legacy" path="syntaxes/antlr4/antlr-legacy.language-configuration.json" />
+  </extension>
+
+  <extension point="org.eclipse.ui.genericeditor.icons">
+    <icon contentType="extra-syntax-highlighting.antlr-legacy" icon="syntaxes/antlr4/antlr-legacy.icon.png"/>
   </extension>
 
   <!-- ======================================== -->
@@ -1257,7 +1277,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.jinja" name="Jinja Raw" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-names="PREVENT_FILE_ASSOCIATION_INHERITANCE" />
+                  file-patterns="*.raw.j2,*.raw.jinja,*.raw.jinja2" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="source.jinja" path="syntaxes/jinja/jinja.tmLanguage.json" />
@@ -1270,6 +1290,26 @@
 
   <extension point="org.eclipse.ui.genericeditor.icons">
     <icon contentType="extra-syntax-highlighting.jinja" icon="syntaxes/jinja/icon.png"/>
+  </extension>
+
+  <!-- ======================================== -->
+  <!-- jinja/jinja-apacheconf: Jinja Apache -->
+  <!-- ======================================== -->
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="extra-syntax-highlighting.jinja-apacheconf" name="Jinja Apache" base-type="extra-syntax-highlighting.basetype" priority="normal"
+                  file-patterns="*.htaccess.j2,*.htaccess.jinja,*.htaccess.jinja2" />
+  </extension>
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.apacheconf.jinja" path="syntaxes/jinja/jinja-apacheconf.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.apacheconf.jinja" contentTypeId="extra-syntax-highlighting.jinja-apacheconf" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+    <languageConfiguration contentTypeId="extra-syntax-highlighting.jinja-apacheconf" path="syntaxes/jinja/jinja-apacheconf.language-configuration.json" />
+  </extension>
+
+  <extension point="org.eclipse.ui.genericeditor.icons">
+    <icon contentType="extra-syntax-highlighting.jinja-apacheconf" icon="syntaxes/jinja/icon.png"/>
   </extension>
 
   <!-- ======================================== -->
@@ -1297,7 +1337,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.jinja-cpp" name="Jinja C++" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-patterns="*.c.j2,*.c.jinja,*.c.jinja2,*.cpp.j2,*.cpp.jinja,*.cpp.jinja2,*.h.j2,*.h.jinja,*.h.jinja2" />
+                  file-patterns="*.c.j2,*.c.jinja,*.c.jinja2,*.cpp.j2,*.cpp.jinja,*.cpp.jinja2,*.h.j2,*.h.jinja,*.h.jinja2,*.hpp.j2,*.hpp.jinja,*.hpp.jinja2" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="source.cpp.jinja" path="syntaxes/jinja/jinja-cpp.tmLanguage.json" />
@@ -1445,7 +1485,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.jinja-js" name="Jinja JavaScript" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-patterns="*.js.j2,*.js.jinja2" />
+                  file-patterns="*.js.j2,*.js.jinja,*.js.jinja2" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="source.js.jinja" path="syntaxes/jinja/jinja-js.tmLanguage.json" />
@@ -1526,6 +1566,26 @@
 
   <extension point="org.eclipse.ui.genericeditor.icons">
     <icon contentType="extra-syntax-highlighting.jinja-lua" icon="syntaxes/jinja/icon.png"/>
+  </extension>
+
+  <!-- ======================================== -->
+  <!-- jinja/jinja-matlab: Jinja Matlab -->
+  <!-- ======================================== -->
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="extra-syntax-highlighting.jinja-matlab" name="Jinja Matlab" base-type="extra-syntax-highlighting.basetype" priority="normal"
+                  file-patterns="*.m.j2,*.m.jinja,*.m.jinja2" />
+  </extension>
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.matlab.jinja" path="syntaxes/jinja/jinja-matlab.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.matlab.jinja" contentTypeId="extra-syntax-highlighting.jinja-matlab" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+    <languageConfiguration contentTypeId="extra-syntax-highlighting.jinja-matlab" path="syntaxes/jinja/jinja-matlab.language-configuration.json" />
+  </extension>
+
+  <extension point="org.eclipse.ui.genericeditor.icons">
+    <icon contentType="extra-syntax-highlighting.jinja-matlab" icon="syntaxes/jinja/icon.png"/>
   </extension>
 
   <!-- ======================================== -->
@@ -1641,7 +1701,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.jinja-rb" name="Jinja Ruby" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-patterns="*.rb.j2,*.rb.jinja2,*.rbw.j2,*.rbw.jinja2" />
+                  file-patterns="*.rb.j2,*.rb.jinja,*.rb.jinja2,*.rbw.j2,*.rbw.jinja,*.rbw.jinja2" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="text.ruby.jinja" path="syntaxes/jinja/jinja-rb.tmLanguage.json" />
@@ -1654,6 +1714,26 @@
 
   <extension point="org.eclipse.ui.genericeditor.icons">
     <icon contentType="extra-syntax-highlighting.jinja-rb" icon="syntaxes/jinja/icon.png"/>
+  </extension>
+
+  <!-- ======================================== -->
+  <!-- jinja/jinja-robot: Jinja Robot Framework -->
+  <!-- ======================================== -->
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="extra-syntax-highlighting.jinja-robot" name="Jinja Robot Framework" base-type="extra-syntax-highlighting.basetype" priority="normal"
+                  file-patterns="*.resource.j2,*.resource.jinja,*.resource.jinja2,*.robot.j2,*.robot.jinja,*.robot.jinja2" />
+  </extension>
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.robot.jinja" path="syntaxes/jinja/jinja-robot.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.robot.jinja" contentTypeId="extra-syntax-highlighting.jinja-robot" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+    <languageConfiguration contentTypeId="extra-syntax-highlighting.jinja-robot" path="syntaxes/jinja/jinja-robot.language-configuration.json" />
+  </extension>
+
+  <extension point="org.eclipse.ui.genericeditor.icons">
+    <icon contentType="extra-syntax-highlighting.jinja-robot" icon="syntaxes/jinja/icon.png"/>
   </extension>
 
   <!-- ======================================== -->
@@ -1789,7 +1869,7 @@
   <!-- ======================================== -->
   <extension point="org.eclipse.core.contenttype.contentTypes">
     <content-type id="extra-syntax-highlighting.jinja-ts" name="Jinja TypeScript" base-type="extra-syntax-highlighting.basetype" priority="normal"
-                  file-patterns="*.ts.j2,*.ts.jinja2" />
+                  file-patterns="*.ts.j2,*.ts.jinja,*.ts.jinja2" />
   </extension>
   <extension point="org.eclipse.tm4e.registry.grammars">
     <grammar scopeName="source.ts.jinja" path="syntaxes/jinja/jinja-ts.tmLanguage.json" />
